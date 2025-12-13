@@ -1,20 +1,11 @@
 @import "tailwindcss";
 
+@plugin "daisyui" {
+  themes: light, dark, cupcake, cyberpunk, synthwave, forest, aqua, dracula, night, luxury;
+}
+
 @layer base {
-  :root {
-    --background: 15 15 35;
-    --foreground: 226 232 240;
-    --primary: 99 102 241;
-    --primary-hover: 79 70 229;
-    --accent: 34 211 238;
-    --success: 16 185 129;
-    --warning: 245 158 11;
-    --error: 239 68 68;
-    --card: 26 26 46;
-    --card-hover: 37 37 80;
-    --border: 45 45 90;
-    --muted: 100 116 139;
-  }
+  :root {}
 
   * {
     box-sizing: border-box;
@@ -27,12 +18,11 @@
   }
 
   body {
-    background: linear-gradient(135deg, rgb(15, 15, 35) 0%, rgb(26, 26, 46) 50%, rgb(15, 15, 35) 100%);
-    background-attachment: fixed;
-    color: rgb(226, 232, 240);
+    @apply bg-base-100 text-base-content;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     min-height: 100vh;
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   a {
@@ -43,129 +33,39 @@
 
 @layer components {
   .glass {
-    background: rgba(26, 26, 46, 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(99, 102, 241, 0.15);
+    @apply bg-base-200/80 backdrop-blur-xl border border-base-content/10;
   }
 
   .glass-card {
-    background: linear-gradient(145deg, rgba(26, 26, 46, 0.95) 0%, rgba(37, 37, 80, 0.85) 100%);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(99, 102, 241, 0.2);
-    border-radius: 16px;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    @apply card bg-base-200/90 backdrop-blur-xl border border-base-content/10 shadow-xl transition-all duration-300;
   }
 
   .glass-card:hover {
-    border-color: rgba(99, 102, 241, 0.4);
-    box-shadow: 0 8px 40px rgba(99, 102, 241, 0.2), 0 4px 24px rgba(0, 0, 0, 0.3);
-    transform: translateY(-4px);
+    @apply border-primary/40 shadow-2xl -translate-y-1;
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, #818cf8 0%, #22d3ee 50%, #a78bfa 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
   }
 
   .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #6366f1 100%);
-    background-size: 200% 200%;
-    color: white;
-    padding: 14px 28px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 15px;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
-  }
-
-  .btn-primary:hover {
-    background-position: 100% 0;
-    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
-    transform: translateY(-3px);
-  }
-
-  .btn-primary:active {
-    transform: translateY(-1px);
-  }
-
-  .btn-primary:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+    @apply btn btn-primary px-7 rounded-xl font-semibold shadow-lg hover:shadow-primary/50 border-none transition-all duration-300 hover:-translate-y-0.5;
   }
 
   .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(99, 102, 241, 0.1);
-    color: #a5b4fc;
-    padding: 14px 28px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 15px;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(99, 102, 241, 0.3);
-    cursor: pointer;
-    text-decoration: none;
-  }
-
-  .btn-secondary:hover {
-    background: rgba(99, 102, 241, 0.2);
-    border-color: rgba(99, 102, 241, 0.5);
-    color: #c7d2fe;
+    @apply btn btn-ghost border border-primary/30 text-primary hover:bg-primary/10 hover:border-primary/50 px-7 rounded-xl transition-all duration-300;
   }
 
   .input-field {
-    width: 100%;
-    padding: 16px 18px;
-    background: rgba(15, 15, 35, 0.9);
-    border: 2px solid rgba(99, 102, 241, 0.15);
-    border-radius: 12px;
-    color: rgb(226, 232, 240);
-    font-size: 16px;
-    transition: all 0.3s ease;
-  }
-
-  .input-field:focus {
-    outline: none;
-    border-color: rgba(99, 102, 241, 0.6);
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1), 0 0 20px rgba(99, 102, 241, 0.1);
-    background: rgba(15, 15, 35, 1);
-  }
-
-  .input-field::placeholder {
-    color: rgb(100, 116, 139);
+    @apply input w-full bg-base-200/50 border-base-content/20 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300;
   }
 
   .input-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-    font-size: 14px;
-    color: rgb(203, 213, 225);
+    @apply font-medium mb-2 block text-base-content/80;
   }
 
   .input-error {
-    color: rgb(248, 113, 113);
-    font-size: 13px;
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    @apply text-error text-sm mt-1.5 flex items-center gap-1;
   }
 
   .animate-fade-in {
@@ -181,60 +81,27 @@
   }
 
   .status-pending {
-    background: rgba(245, 158, 11, 0.15);
-    color: rgb(251, 191, 36);
-    border: 1px solid rgba(245, 158, 11, 0.25);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    @apply badge badge-warning badge-outline gap-1 p-3;
   }
 
   .status-in-progress {
-    background: rgba(99, 102, 241, 0.15);
-    color: rgb(165, 180, 252);
-    border: 1px solid rgba(99, 102, 241, 0.25);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    @apply badge badge-info badge-outline gap-1 p-3;
   }
 
   .status-completed {
-    background: rgba(16, 185, 129, 0.15);
-    color: rgb(52, 211, 153);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    @apply badge badge-success badge-outline gap-1 p-3;
   }
 
   .priority-low {
-    background: rgba(100, 116, 139, 0.15);
-    color: rgb(148, 163, 184);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    @apply badge badge-ghost badge-sm;
   }
 
   .priority-medium {
-    background: rgba(245, 158, 11, 0.15);
-    color: rgb(251, 191, 36);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    @apply badge badge-warning badge-sm;
   }
 
   .priority-high {
-    background: rgba(239, 68, 68, 0.15);
-    color: rgb(248, 113, 113);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    @apply badge badge-error badge-sm;
   }
 
   .card-glow {
@@ -245,15 +112,15 @@
     content: '';
     position: absolute;
     inset: -1px;
-    border-radius: 17px;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(34, 211, 238, 0.3), rgba(139, 92, 246, 0.3));
+    border-radius: var(--rounded-box, 1rem);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     z-index: -1;
     opacity: 0;
     transition: opacity 0.4s ease;
   }
 
   .card-glow:hover::before {
-    opacity: 1;
+    opacity: 0.3;
   }
 
   .floating {
@@ -262,9 +129,9 @@
 
   .shimmer {
     background: linear-gradient(90deg,
-        rgba(99, 102, 241, 0) 0%,
-        rgba(99, 102, 241, 0.1) 50%,
-        rgba(99, 102, 241, 0) 100%);
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%);
     background-size: 200% 100%;
     animation: shimmer 2s infinite;
   }
@@ -368,4 +235,129 @@
 ::selection {
   background: rgba(99, 102, 241, 0.3);
   color: white;
+}
+
+
+.language-selector {
+  position: relative;
+  z-index: 100;
+}
+
+.language-selector-btn {
+  @apply flex items-center gap-2 px-3 py-2 rounded-xl bg-base-200 border border-base-content/10 text-base-content hover:bg-base-300 hover:border-primary/30 transition-all duration-300 w-full;
+}
+
+.language-icon {
+  @apply text-primary w-5 h-5;
+}
+
+.language-name {
+  @apply max-w-[100px] truncate;
+}
+
+.dropdown-arrow {
+  @apply text-base-content/50 transition-transform duration-300;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.translation-spinner {
+  @apply w-3.5 h-3.5 border-2 border-primary/30 border-t-primary rounded-full animate-spin ml-1;
+}
+
+.language-dropdown {
+  @apply absolute top-[calc(100%+8px)] right-0 min-w-[200px] max-h-80 overflow-y-auto bg-base-200/95 backdrop-blur-xl border border-base-content/10 rounded-xl shadow-2xl;
+  animation: dropdownFadeIn 0.2s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.language-option {
+  @apply flex items-center gap-3 w-full px-4 py-3 bg-transparent border-none text-base-content/70 text-sm cursor-pointer transition-all duration-200 text-left hover:bg-base-content/5 hover:text-base-content;
+}
+
+.language-option.active {
+  @apply bg-primary/10 text-primary font-medium;
+}
+
+.lang-native {
+  flex: 1;
+  font-weight: 500;
+}
+
+.lang-english {
+  @apply text-xs text-base-content/50;
+}
+
+.check-icon {
+  @apply text-success flex-shrink-0;
+}
+
+
+.theme-selector {
+  position: relative;
+  z-index: 100;
+}
+
+.theme-selector-btn {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl bg-base-200 border border-base-content/10 text-base-content hover:bg-base-300 hover:border-primary/30 transition-all duration-300 w-full;
+}
+
+.theme-preview {
+  display: flex;
+  gap: 4px;
+}
+
+.theme-color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.theme-selector-btn:hover .theme-color-dot {
+  transform: scale(1.1);
+}
+
+.theme-name {
+  flex: 1;
+  text-align: left;
+}
+
+.theme-dropdown {
+  @apply absolute top-[calc(100%+8px)] left-0 right-0 max-h-80 overflow-y-auto bg-base-200/95 backdrop-blur-xl border border-base-content/10 rounded-xl shadow-2xl;
+  animation: dropdownFadeIn 0.2s ease-out;
+}
+
+.theme-option {
+  @apply flex items-center gap-3 w-full px-4 py-3 bg-transparent border-none text-base-content/70 text-sm cursor-pointer transition-all duration-200 text-left hover:bg-base-content/5 hover:text-base-content;
+}
+
+.theme-option:first-child {
+  border-radius: 12px 12px 0 0;
+}
+
+.theme-option:last-child {
+  border-radius: 0 0 12px 12px;
+}
+
+.theme-option.active {
+  @apply bg-primary/10 text-primary font-medium;
+}
+
+.theme-option-name {
+  flex: 1;
 }

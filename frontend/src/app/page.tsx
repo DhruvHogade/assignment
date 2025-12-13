@@ -4,6 +4,8 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
+import LanguageSelector from '@/components/LanguageSelector';
+import TranslatedText from '@/components/TranslatedText';
 
 export default function Home() {
   const { user, loading } = useAuth();
@@ -52,6 +54,7 @@ export default function Home() {
             <span className="gradient-text" style={{ fontSize: 24, fontWeight: 700 }}>TaskFlow</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <LanguageSelector />
             <Link href="/login" className="btn-secondary">
               Login
             </Link>
@@ -76,7 +79,7 @@ export default function Home() {
               fontWeight: 500,
               color: '#a5b4fc'
             }}>
-              ✨ Productivity Reimagined
+              <TranslatedText>Productivity Reimagined</TranslatedText>
             </div>
 
             <h1 style={{
@@ -86,10 +89,10 @@ export default function Home() {
               marginBottom: 24,
               letterSpacing: '-0.02em'
             }}>
-              <span style={{ color: 'white' }}>Manage Tasks</span>
+              <TranslatedText as="span" style={{ color: 'white' }}>Manage Tasks</TranslatedText>
               <br />
-              <span style={{ color: 'white' }}>with </span>
-              <span className="gradient-text">Elegance</span>
+              <TranslatedText as="span" style={{ color: 'white' }}>with </TranslatedText>
+              <TranslatedText as="span" className="gradient-text">Elegance</TranslatedText>
             </h1>
 
             <p style={{
@@ -100,8 +103,7 @@ export default function Home() {
               margin: '0 auto 48px',
               lineHeight: 1.7
             }}>
-              Experience a modern, intuitive task management platform designed for peak productivity.
-              Stay organized, track progress, and achieve your goals with style.
+              <TranslatedText>Experience a modern, intuitive task management platform designed for peak productivity. Stay organized, track progress, and achieve your goals with style.</TranslatedText>
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'center' }}>

@@ -28,7 +28,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         <>
             {isOpen && (
                 <div
-                    className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+                    className="fixed inset-0 bg-base-300/50 backdrop-blur-sm z-40 lg:hidden"
                     onClick={onClose}
                 />
             )}
@@ -38,12 +38,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         transform transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         lg:translate-x-0 lg:static
-        glass flex flex-col
+        glass flex flex-col bg-base-100 border-r border-base-content/10
       `}>
-                <div className="p-6 border-b border-[#2d2d5a]">
+                <div className="p-6 border-b border-base-content/10">
                     <Link href="/dashboard" className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366f1] to-[#22d3ee] flex items-center justify-center">
-                            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20">
+                            <svg className="w-6 h-6 text-primary-content" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                             </svg>
                         </div>
@@ -62,34 +62,34 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                                 className={`
                   flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200
                   ${isActive
-                                        ? 'bg-gradient-to-r from-[#6366f1]/20 to-[#22d3ee]/10 text-white border border-[#6366f1]/30'
-                                        : 'text-[#94a3b8] hover:bg-[#1e1e3f] hover:text-white'
+                                        ? 'bg-primary/10 text-primary border border-primary/20 font-medium'
+                                        : 'text-base-content/70 hover:bg-base-200 hover:text-base-content'
                                     }
                 `}
                             >
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={item.icon} />
                                 </svg>
-                                <span className="font-medium">{item.label}</span>
+                                <span>{item.label}</span>
                             </Link>
                         );
                     })}
                 </nav>
 
-                <div className="p-4 border-t border-[#2d2d5a]">
+                <div className="p-4 border-t border-base-content/10">
                     <div className="flex items-center gap-3 px-4 py-3 mb-3">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#6366f1] to-[#22d3ee] flex items-center justify-center text-white font-semibold">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-primary-content font-bold shadow-md">
                             {user?.name?.charAt(0).toUpperCase() || 'U'}
                         </div>
                         <div className="flex-1 min-w-0">
-                            <p className="font-medium text-white truncate">{user?.name}</p>
-                            <p className="text-sm text-[#64748b] truncate">{user?.email}</p>
+                            <p className="font-medium text-base-content truncate">{user?.name}</p>
+                            <p className="text-sm text-base-content/60 truncate">{user?.email}</p>
                         </div>
                     </div>
 
                     <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#ef4444] hover:bg-[#ef4444]/10 transition-colors"
+                        className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-error hover:bg-error/10 transition-colors"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />

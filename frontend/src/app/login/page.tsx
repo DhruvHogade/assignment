@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { validateLoginForm } from '@/lib/validators';
+import TranslatedText from '@/components/TranslatedText';
+import LanguageSelector from '@/components/LanguageSelector';
 
 export default function LoginPage() {
     const [email, setEmail] = useState('');
@@ -66,14 +68,24 @@ export default function LoginPage() {
                         </div>
                         <span className="gradient-text" style={{ fontSize: 28, fontWeight: 700 }}>TaskFlow</span>
                     </Link>
-                    <h1 style={{ fontSize: 32, fontWeight: 700, color: 'white', marginBottom: 8 }}>Welcome back</h1>
-                    <p style={{ color: '#94a3b8', fontSize: 16 }}>Enter your credentials to access your account</p>
+                    <h1 style={{ fontSize: 32, fontWeight: 700, color: 'white', marginBottom: 8 }}>
+                        <TranslatedText>Welcome back</TranslatedText>
+                    </h1>
+                    <p style={{ color: '#94a3b8', fontSize: 16 }}>
+                        <TranslatedText>Enter your credentials to access your account</TranslatedText>
+                    </p>
+                </div>
+
+                <div style={{ position: 'absolute', top: 24, right: 24 }}>
+                    <LanguageSelector />
                 </div>
 
                 <div className="glass-card animate-slide-up" style={{ padding: 36 }}>
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                         <div>
-                            <label htmlFor="email" className="input-label">Email</label>
+                            <label htmlFor="email" className="input-label">
+                                <TranslatedText>Email</TranslatedText>
+                            </label>
                             <input
                                 id="email"
                                 type="email"
@@ -87,7 +99,9 @@ export default function LoginPage() {
                         </div>
 
                         <div>
-                            <label htmlFor="password" className="input-label">Password</label>
+                            <label htmlFor="password" className="input-label">
+                                <TranslatedText>Password</TranslatedText>
+                            </label>
                             <input
                                 id="password"
                                 type="password"
@@ -133,9 +147,9 @@ export default function LoginPage() {
 
                     <div style={{ marginTop: 28, textAlign: 'center' }}>
                         <p style={{ color: '#94a3b8' }}>
-                            Don&apos;t have an account?{' '}
+                            <TranslatedText>Do not have an account?</TranslatedText>{' '}
                             <Link href="/signup" style={{ color: '#a5b4fc', fontWeight: 600, transition: 'color 0.3s' }}>
-                                Sign up
+                                <TranslatedText>Sign up</TranslatedText>
                             </Link>
                         </p>
                     </div>

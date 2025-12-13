@@ -34,13 +34,13 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }: Tas
     };
 
     return (
-        <div className="glass-card p-5 animate-fade-in">
+        <div className="glass-card p-5 animate-fade-in group">
             <div className="flex items-start justify-between gap-4 mb-3">
-                <h3 className="font-semibold text-white text-lg line-clamp-2">{task.title}</h3>
-                <div className="flex items-center gap-2 flex-shrink-0">
+                <h3 className="font-semibold text-base-content text-lg line-clamp-2 transition-colors duration-200">{task.title}</h3>
+                <div className="flex items-center gap-2 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <button
                         onClick={() => onEdit(task)}
-                        className="p-2 rounded-lg hover:bg-[#6366f1]/20 text-[#6366f1] transition-colors"
+                        className="p-2 rounded-lg hover:bg-primary/20 text-primary transition-colors"
                         title="Edit task"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -49,7 +49,7 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }: Tas
                     </button>
                     <button
                         onClick={() => onDelete(task._id)}
-                        className="p-2 rounded-lg hover:bg-[#ef4444]/20 text-[#ef4444] transition-colors"
+                        className="p-2 rounded-lg hover:bg-error/20 text-error transition-colors"
                         title="Delete task"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -60,7 +60,7 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }: Tas
             </div>
 
             {task.description && (
-                <p className="text-[#94a3b8] text-sm mb-4 line-clamp-2">{task.description}</p>
+                <p className="text-base-content/70 text-sm mb-4 line-clamp-2">{task.description}</p>
             )}
 
             <div className="flex flex-wrap items-center gap-2 mb-4">
@@ -72,8 +72,8 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }: Tas
                 </span>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-[#2d2d5a]">
-                <div className="flex items-center gap-2 text-xs text-[#64748b]">
+            <div className="flex items-center justify-between pt-3 border-t border-base-content/10">
+                <div className="flex items-center gap-2 text-xs text-base-content/60">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -83,7 +83,7 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }: Tas
                 <select
                     value={task.status}
                     onChange={(e) => onStatusChange(task._id, e.target.value as Task['status'])}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-[#1a1a2e] border border-[#2d2d5a] text-white focus:outline-none focus:border-[#6366f1] cursor-pointer"
+                    className="text-xs px-3 py-1.5 rounded-lg bg-base-200 border border-base-content/10 text-base-content focus:outline-none focus:border-primary cursor-pointer hover:bg-base-300 transition-colors"
                 >
                     <option value="pending">Pending</option>
                     <option value="in-progress">In Progress</option>

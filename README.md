@@ -2,6 +2,10 @@
 
 A modern, full-stack task management application with JWT authentication, built with Next.js and Node.js/Express.
 
+
+## 🎥 Demo Video
+[Watch the Demo Video](https://drive.google.com/file/d/1AOrIe2wxigEwM5ruqSR4Wr8groeBOwSi/view?usp=sharing)
+
 ## 🚀 Features
 
 - **Authentication**: Secure JWT-based signup/login/logout
@@ -90,6 +94,19 @@ npm run dev
 - Smooth animations and transitions
 - Responsive sidebar navigation
 - Loading states and error feedback
+
+## ✨ Extra Features
+
+### 🌍 Multi-Language Support
+- **Live Translation**: Real-time content translation using MyMemory API.
+- **13+ Languages**: Support for all major Indian languages (Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Marathi, Punjabi, Odia, Assamese, Urdu) in addition to English.
+- **Smart Caching**: Efficient in-memory caching strategy to minimize API calls and improve performance.
+- **Seamless Integration**: Translated text updates automatically across the UI without page reloads.
+
+### 🎨 Advanced Theming
+- **Dynamic Themes**: 10 distinct, curated themes powered by DaisyUI (Dark, Light, Cupcake, Cyberpunk, Synthwave, Forest, Aqua, Dracula, Night, Luxury).
+- **Persistent Selection**: User's theme preference is saved in `localStorage` and persists across sessions and page reloads.
+- **Semantic Styling**: All components use semantic utility classes (primary, secondary, accent, base-100) ensuring consistent and accessible contrast ratios across all themes.
 
 ## 📝 License
 

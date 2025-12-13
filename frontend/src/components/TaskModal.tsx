@@ -71,16 +71,16 @@ export default function TaskModal({ isOpen, onClose, onSubmit, task }: TaskModal
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+            <div className="absolute inset-0 bg-base-300/60 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
-            <div className="relative glass-card w-full max-w-lg p-6 animate-slide-up">
+            <div className="relative glass-card w-full max-w-lg p-6 animate-slide-up bg-base-100 shadow-2xl border-base-content/10">
                 <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-white">
+                    <h2 className="text-xl font-bold text-base-content">
                         {task ? 'Edit Task' : 'Create New Task'}
                     </h2>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-lg hover:bg-[#1e1e3f] text-[#64748b] hover:text-white transition-colors"
+                        className="p-2 rounded-lg hover:bg-base-200 text-base-content/50 hover:text-base-content transition-colors"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -152,7 +152,7 @@ export default function TaskModal({ isOpen, onClose, onSubmit, task }: TaskModal
                     </div>
 
                     {errors.submit && (
-                        <div className="p-3 rounded-lg bg-[#ef4444]/10 border border-[#ef4444]/30 text-[#ef4444] text-sm">
+                        <div className="p-3 rounded-lg bg-error/10 border border-error/30 text-error text-sm">
                             {errors.submit}
                         </div>
                     )}

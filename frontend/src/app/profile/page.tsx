@@ -4,6 +4,7 @@ import { useState } from 'react';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import Sidebar from '@/components/Sidebar';
 import Header from '@/components/Header';
+import ThemeSelector from '@/components/ThemeSelector';
 import { useAuth } from '@/context/AuthContext';
 import { usersApi } from '@/lib/api';
 import { validateName, validateEmail, validatePassword } from '@/lib/validators';
@@ -114,20 +115,20 @@ export default function ProfilePage() {
                     <main className="flex-1 p-4 lg:p-6 space-y-6">
                         <div className="glass-card p-6 animate-fade-in">
                             <div className="flex items-center gap-6">
-                                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#6366f1] to-[#22d3ee] flex items-center justify-center text-white text-3xl font-bold">
+                                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-primary-content text-3xl font-bold shadow-lg">
                                     {user?.name?.charAt(0).toUpperCase() || 'U'}
                                 </div>
                                 <div>
-                                    <h2 className="text-2xl font-bold text-white">{user?.name}</h2>
-                                    <p className="text-[#94a3b8]">{user?.email}</p>
-                                    <p className="text-sm text-[#64748b] mt-1">Member since {formatDate(user?.createdAt)}</p>
+                                    <h2 className="text-2xl font-bold text-base-content">{user?.name}</h2>
+                                    <p className="text-base-content/70">{user?.email}</p>
+                                    <p className="text-sm text-base-content/60 mt-1">Member since {formatDate(user?.createdAt)}</p>
                                 </div>
                             </div>
                         </div>
 
                         <div className="grid lg:grid-cols-2 gap-6">
                             <div className="glass-card p-6 animate-slide-up">
-                                <h3 className="text-lg font-semibold text-white mb-6">Update Profile</h3>
+                                <h3 className="text-lg font-semibold text-base-content mb-6">Update Profile</h3>
 
                                 <form onSubmit={handleProfileSubmit} className="space-y-5">
                                     <div>
@@ -157,13 +158,13 @@ export default function ProfilePage() {
                                     </div>
 
                                     {profileErrors.submit && (
-                                        <div className="p-3 rounded-lg bg-[#ef4444]/10 border border-[#ef4444]/30 text-[#ef4444] text-sm">
+                                        <div className="p-3 rounded-lg bg-error/10 border border-error/30 text-error text-sm">
                                             {profileErrors.submit}
                                         </div>
                                     )}
 
                                     {profileSuccess && (
-                                        <div className="p-3 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 text-[#10b981] text-sm">
+                                        <div className="p-3 rounded-lg bg-success/10 border border-success/30 text-success text-sm">
                                             {profileSuccess}
                                         </div>
                                     )}
@@ -175,7 +176,7 @@ export default function ProfilePage() {
                             </div>
 
                             <div className="glass-card p-6 animate-slide-up" style={{ animationDelay: '0.1s' }}>
-                                <h3 className="text-lg font-semibold text-white mb-6">Change Password</h3>
+                                <h3 className="text-lg font-semibold text-base-content mb-6">Change Password</h3>
 
                                 <form onSubmit={handlePasswordSubmit} className="space-y-5">
                                     <div>
@@ -218,13 +219,13 @@ export default function ProfilePage() {
                                     </div>
 
                                     {passwordErrors.submit && (
-                                        <div className="p-3 rounded-lg bg-[#ef4444]/10 border border-[#ef4444]/30 text-[#ef4444] text-sm">
+                                        <div className="p-3 rounded-lg bg-error/10 border border-error/30 text-error text-sm">
                                             {passwordErrors.submit}
                                         </div>
                                     )}
 
                                     {passwordSuccess && (
-                                        <div className="p-3 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 text-[#10b981] text-sm">
+                                        <div className="p-3 rounded-lg bg-success/10 border border-success/30 text-success text-sm">
                                             {passwordSuccess}
                                         </div>
                                     )}
@@ -233,6 +234,17 @@ export default function ProfilePage() {
                                         {passwordLoading ? 'Updating...' : 'Change Password'}
                                     </button>
                                 </form>
+                            </div>
+                        </div>
+
+                        <div className="glass-card p-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+                            <h3 className="text-lg font-semibold text-base-content mb-4">Appearance</h3>
+                            <p className="text-base-content/70 text-sm mb-4">
+                                Choose a theme that suits your preference. Your selection will be saved automatically.
+                            </p>
+                            <div className="max-w-sm">
+                                <label className="input-label mb-2">Theme</label>
+                                <ThemeSelector />
                             </div>
                         </div>
                     </main>
