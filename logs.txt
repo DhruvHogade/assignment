@@ -1,0 +1,17 @@
+=== Backend Logs ===
+> backend@1.0.0 dev
+> node server.js
+
+Server running on port 5000
+MongoDB Connected: cluster0.osm9ea.mongodb.net
+
+=== Frontend Logs ===
+> frontend@0.1.0 dev
+> next dev
+
+   ▲ Next.js 16.0.10
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.5:3000
+
+ ✓ Starting...
+ ✓ Ready in 1543ms
